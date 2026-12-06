@@ -11,7 +11,7 @@ architecture. It's to be printed out on a RISC-V tapeout eventually. I
 wish to keep parallelism as a top priority to reach good speeds. This is
 a live blog that will keep getting updated over time.
 
-# 5 December
+### 5 December
 
 I'm currently studying a [research paper][200]. It's a paper that
 illustrates design of a TTA-based processor that does FFT for all sizes
@@ -38,7 +38,55 @@ usable or not.
 Logging off for today. Will continue next day. This blog will be updated
 on the night of 6 December.
 
+### 6 December
+
+My today's agenda revolves around looking up into FFT (after so long),
+recognizing which operations are worth making an instruction out of
+(since we must conserve space on the chip), and finally creating few
+simple Python scripts to just get an idea of how the processor will
+probably behave. Not writing the Verilog straightaway.
+
+I am primarily using old dev blogs and [_Hacker's Delight_][300].
+Hacker's Delight (2nd edition), in its chapter seven, has explained
+optimizations regarding reversal of bytes. That has been quite helpful.
+
+In TTA-based processor, instructions are kinda like the following:
+
+```
+	0 -> r0
+	5 -> r1
+	0 -> r2
+loop:
+	r0 -> lsu.ld, r0 -> alu.a
+	1 -> alu.add
+	alu.r -> r0, lsu.r -> alu.a
+	r2 -> alu.add
+	alu.r -> r2, r1 -> alu.a
+	1 -> alu.sub
+	alu.r -> r1, ?!alu.z loop -> gcu.pc
+	nop
+	r2 -> lsu.d, 100 -> lsu.st
+```
+
+Above is the sequence of Assembly instructions to sum up the first five
+numbers in the scratchpad memory (please just assume for now there is
+one). `r0` stores the addresses, `r1` is the counter and `r2` is the
+final sum.
+
+I'm researching more on what are the primitive instructions that a
+signal processing unit should have before committing them to the spec
+draft. Currently reading the [pschatzmann/fixedpoint-fft][310] and the
+[kissfft][320] repos to see which functions can be considered
+primitives. I wish to implement only the primitives. That will allow the
+ISA to smaller and the chip will also eat less physical material.
+Particularly important because my chip is going to be pipelined (not
+memory based).
+
 [100]: https://archive.is/OhCy8
 
 [200]: https://arxiv.org/abs/1905.08239v1
 [210]: https://github.com/janestreet/hardcaml
+
+[300]: https://en.wikipedia.org/w/index.php?title=Hacker%27s_Delight&oldid=1384274771
+[310]: https://github.com/pschatzmann/fixedpoint-fft
+[320]: https://github.com/mborgerding/kissfft
