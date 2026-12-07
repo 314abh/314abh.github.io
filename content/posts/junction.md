@@ -109,6 +109,9 @@ N64 exact cycles=0x0000341B mismatches=0x00000000
 N64 fast  cycles=0x00002206 mismatches=0x00000000
 ```
 
+For N = 16, Ibex reports ~2,200 to ~3,000 cycles. At best, it does
+1,498. That's a baseline for now.
+
 I estimate that my unit can achieve 16-point FFT in less than half the
 cycles reported by Ibex without a huge loss in accuracy. I will be
 trying that. Also, for the compiler, I chose Lisp as the front-end. In
@@ -117,7 +120,9 @@ Lisp, a normal FFT kernel should look something like this:
 ```lisp
 (defun butterfly ()
   (let (((p q k) (fft))
-        (ar (ld p)) (ai (ldi p)) (br (ld q)) (bi (ldi q)) (wr (ld k)) (wi (ldi k))
+		(ar (ld p)) (ai (ldi p)) (br (ld q))
+		(bi (ldi q)) (wr (ld k))
+		(wi (ldi k))
         ((ur vr) (bf ar br))
         ((ui vi) (bf ai bi)))
     (st p ur)
@@ -130,9 +135,56 @@ Lisp, a normal FFT kernel should look something like this:
 (set agu.t T)
 (set agu.s 0)
 (agu-seti 0)
-(loop (shl L (sub L (add 1 UL)))   ; L * N/2 / unroll iterations
+(loop (shl L (sub L (add 1 UL)))
   (repeat (shl 1 UL) (butterfly)))
 ```
+
+Above compiles down to:
+
+```
+0 -> agu.d
+4 -> agu.n
+32 -> agu.t
+0 -> agu.s
+32 -> r0
+0 -> agu.seti, 15 -> gcu.llen, r0 -> gcu.loop
+0 -> agu.fft
+agu.p -> lsu.ld
+agu.q -> lsu.ld
+lsu.r -> r0, agu.k -> lsu.ld, lsu.r -> bfy.a
+lsu.r -> r1, agu.p -> lsu.ldi, lsu.r -> bfy.bf
+lsu.r -> r2, agu.q -> lsu.ldi, bfy.r1 -> mac.a
+lsu.r -> r0, agu.k -> lsu.ldi, r2 -> mac.mul
+lsu.r -> r1, agu.p -> lsu.st, bfy.r0 -> lsu.d
+bfy.r1 -> r3, r1 -> bfy.bf, r0 -> bfy.a
+lsu.r -> mac.msu, bfy.r1 -> mac.a, bfy.r0 -> lsu.d
+r2 -> mac.mul, bfy.r1 -> mac.a, agu.p -> lsu.sti
+mac.r -> r0, agu.q -> lsu.st, mac.r -> lsu.d
+lsu.r -> mac.mac, r3 -> mac.a
+nop
+agu.q -> lsu.sti, mac.r -> lsu.d
+0 -> gcu.halt
+```
+
+It's 8:19pm. I'm so cooked now. I wrote the compiler in C++ (with an
+LLM's help). It turns a Lisp kernel into SPC assembly, and its output is
+identical to the Python prototype's. I started the assembler, which
+turns assembly into the 45-bit instruction words the host loads into the
+unit over SPI. Below are the functional units I am implementing, btw.
+
+1. alu: arithmetic and logical unit
+2. bfy: butterfly unit
+3. mac: multiply-accumulate unit
+4. lsu: load-store unit
+5. agu: address gen. unit
+6. gcu: global control unit
+7. sio: sample i/o unit
+
+By the way, I realized I can't do N over 16 on my chip. So I'll be
+ignoring anything that goes above N = 16. I will write an Assembly
+tomorrow. I should be done by noon. That's all for today. I'm signing
+off. I will study some FFT optimizations tonight maybe, so that I can
+implement them in RTL.
 
 [100]: https://archive.is/OhCy8
 
