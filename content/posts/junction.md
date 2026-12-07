@@ -166,11 +166,11 @@ agu.q -> lsu.sti, mac.r -> lsu.d
 0 -> gcu.halt
 ```
 
-It's 8:19pm. I'm so cooked now. I wrote the compiler in C++ (with an
+It's 8:19pm. I'm so cooked now. I wrote [the compiler][340] in C++ (with an
 LLM's help). It turns a Lisp kernel into SPC assembly, and its output is
-identical to the Python prototype's. I started the assembler, which
-turns assembly into the 45-bit instruction words the host loads into the
-unit over SPI. Below are the functional units I am implementing, btw.
+identical to the Python prototype's. I started the assembler, which turns
+assembly into the 45-bit instruction words the host loads into the unit over
+SPI. Below are the functional units I am implementing, btw.
 
 1. alu: arithmetic and logical unit
 2. bfy: butterfly unit
@@ -195,3 +195,4 @@ implement them in RTL.
 [310]: https://github.com/pschatzmann/fixedpoint-fft
 [320]: https://github.com/mborgerding/kissfft
 [330]: https://exploit.golf/abh/spc
+[340]: https://exploit.golf/abh/spc/commit/394e7c17e5b82e1fdeb7b8abb9b7c28b2b6184a8
