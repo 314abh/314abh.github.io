@@ -11,7 +11,7 @@ architecture. It's to be printed out on a RISC-V tapeout eventually. I
 wish to keep parallelism as a top priority to reach good speeds. This is
 a live blog that will keep getting updated over time.
 
-### 5 December
+## 5 December
 
 I'm currently studying a [research paper][200]. It's a paper that
 illustrates design of a TTA-based processor that does FFT for all sizes
@@ -38,7 +38,7 @@ usable or not.
 Logging off for today. Will continue next day. This blog will be updated
 on the night of 6 December.
 
-### 6 December
+## 6 December
 
 My today's agenda revolves around looking up into FFT (after so long),
 recognizing which operations are worth making an instruction out of
@@ -82,6 +82,58 @@ ISA to smaller and the chip will also eat less physical material.
 Particularly important because my chip is going to be pipelined (not
 memory based).
 
+I have created a [repository][330]. It will consist of the specification,
+compiler and the hardware Verilog. Logging off for today.
+
+## 7 December
+
+I have finished my research. Today, I will write the specification. I
+will also be checking out the [Ibex][400] RISC-V core, compiling it, and
+observe how much duration (cycles) it will take for operations that are
+going to be performed by our unit. If our unit is not at least twice as
+fast, there is no advantage.
+
+Following was the performance of Ibex upon doing some basic FFT
+operations:
+
+```
+== small rv32imc_zicsr -O2
+N16 exact cycles=0x00000BDF mismatches=0x00000000
+N16 fast  cycles=0x00000848 mismatches=0x00000000
+N64 exact cycles=0x0000456D mismatches=0x00000000
+N64 fast  cycles=0x00003052 mismatches=0x00000000
+== maxperf rv32imc_zicsr -O2
+N16 exact cycles=0x000008EB mismatches=0x00000000
+N16 fast  cycles=0x000005DA mismatches=0x00000000
+N64 exact cycles=0x0000341B mismatches=0x00000000
+N64 fast  cycles=0x00002206 mismatches=0x00000000
+```
+
+I estimate that my unit can achieve 16-point FFT in less than half the
+cycles reported by Ibex without a huge loss in accuracy. I will be
+trying that. Also, for the compiler, I chose Lisp as the front-end. In
+Lisp, a normal FFT kernel should look something like this:
+
+```lisp
+(defun butterfly ()
+  (let (((p q k) (fft))
+        (ar (ld p)) (ai (ldi p)) (br (ld q)) (bi (ldi q)) (wr (ld k)) (wi (ldi k))
+        ((ur vr) (bf ar br))
+        ((ui vi) (bf ai bi)))
+    (st p ur)
+    (sti p ui)
+    (st q (rnd (msu (mul vr wr) vi wi)))
+    (sti q (rnd (mac (mul vi wr) vr wi)))))
+
+(set agu.d D)
+(set agu.n L)
+(set agu.t T)
+(set agu.s 0)
+(agu-seti 0)
+(loop (shl L (sub L (add 1 UL)))   ; L * N/2 / unroll iterations
+  (repeat (shl 1 UL) (butterfly)))
+```
+
 [100]: https://archive.is/OhCy8
 
 [200]: https://arxiv.org/abs/1905.08239v1
@@ -90,3 +142,4 @@ memory based).
 [300]: https://en.wikipedia.org/w/index.php?title=Hacker%27s_Delight&oldid=1384274771
 [310]: https://github.com/pschatzmann/fixedpoint-fft
 [320]: https://github.com/mborgerding/kissfft
+[330]: https://exploit.golf/abh/spc
