@@ -167,10 +167,10 @@ agu.q -> lsu.sti, mac.r -> lsu.d
 ```
 
 It's 8:19pm. I'm so cooked now. I wrote [the compiler][340] in C++ (with an
-LLM's help). It turns a Lisp kernel into SPC assembly, and its output is
-identical to the Python prototype's. I started the assembler, which turns
-assembly into the 45-bit instruction words the host loads into the unit over
-SPI. Below are the functional units I am implementing, btw.
+LLM's help). It turns a Lisp kernel into SPC assembly. I started the assembler,
+which turns assembly into the 45-bit instruction words the host loads into the
+unit over SPI. I've written a prototype in Python, too, to count cycles. Below
+are the functional units I am implementing, btw.
 
 1. alu: arithmetic and logical unit
 2. bfy: butterfly unit
