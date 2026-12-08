@@ -186,6 +186,64 @@ tomorrow. I should be done by noon. That's all for today. I'm signing
 off. I will study some FFT optimizations tonight maybe, so that I can
 implement them in RTL.
 
+## 8 December
+
+I'm discarding what I've done till now. Now I'm looking for a new problem. I
+didn't imagine _looking for a problem_ is gonna be this hard. I read the
+TTA paper again to see if I can find anything about optimizing FFTs in
+it. Was a bad idea. It's a paper on TTA more than on FFTs or NTTs.
+
+I got frustrated and started to just scribble some FFT problems on my
+notebook, thinking I can find some optimization anyway (obviously I
+won't be able to but was doing this just to keep my brain working). I
+must anyway master FFTs at its heart now (I guess), because this is no
+less than a research topic. Just knowing the CPU/computing/electronics
+side of things won't help.
+
+Wrote a C++ function to do FFT to see if there are any optimizations
+possible in x86_64 Assembly. Of course they are possible, especially in
+x86_64. There are too many instructions. One of my friends works on
+[high-precision arithmetic][400]. I will discuss with him if he got any
+ideas.
+
+```cpp
+using Complex = std::complex<float>;
+
+std::vector<Complex> FFT(const std::vector<Complex>& signal)
+{
+    const std::size_t n = signal.size();
+    if (n <= 1) return signal;
+    assert(std::has_single_bit(n));
+
+    constexpr auto filter = std::views::stride(2)
+        | std::ranges::to<std::vector>();
+
+    const auto evens = signal | filter;
+    const auto odds = signal | std::views::drop(1) | filter;
+
+    const std::vector<Complex> ye = FFT(evens), yo = FFT(odds);
+    std::vector<Complex> result(n);
+
+    const float angle_step = -2.0f * std::numbers::pi_v<float> /
+        static_cast<float>(n);
+
+    for (std::size_t k = 0; k < n / 2; ++k) {
+        const Complex w = std::polar(1.0f, angle_step * static_cast<float>(k));
+        const Complex t         = w * yo[k];
+        result[k]         = ye[k] + t;
+        result[k + n / 2] = ye[k] - t;
+    }
+
+    return result;
+}
+```
+
+Apart from that, because I couldn't find much, I decided to just start
+reading a [paper written by one of my mentors][410]. The paper is on
+NTT, not FFT. Even though NTT is a special case of FFT, there must be
+something that I don't know. I will discuss that with my mentor. I think
+the paper itself will give me some problem to work on.
+
 [100]: https://archive.is/OhCy8
 
 [200]: https://arxiv.org/abs/1905.08239v1
@@ -196,3 +254,6 @@ implement them in RTL.
 [320]: https://github.com/mborgerding/kissfft
 [330]: https://exploit.golf/abh/spc
 [340]: https://exploit.golf/abh/spc/commit/394e7c17e5b82e1fdeb7b8abb9b7c28b2b6184a8
+
+[400]: https://github.com/EpsilonNought117/APAC
+[410]: https://par.nsf.gov/servlets/purl/10643295
