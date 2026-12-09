@@ -250,7 +250,7 @@ the paper itself will give me some problem to work on.
 Up until now, I was designing a co-processor. I don't know if co-processor is
 the right term for it, but what I was designing had its own ISA, a full cycle,
 its own compiler-assembler pair, and it was programmable too. So I will call it
-programmable.
+a co-processor.
 
 Last night I discussed my progress with my mentors at Lagrange Point and we
 noticed that high-performance (to the levels we expected) can't be chased with
