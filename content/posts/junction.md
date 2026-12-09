@@ -2,6 +2,7 @@
 date = '2026-12-05T21:35:26+05:30'
 draft = false
 title = 'Junction'
+description = 'A live blog on my Junction project. Gets updated every night.'
 +++
 
 I got selected for [Junction][100]. I landed in Bengaluru yesterday. I
@@ -244,6 +245,41 @@ NTT, not FFT. Even though NTT is a special case of FFT, there must be
 something that I don't know. I will discuss that with my mentor. I think
 the paper itself will give me some problem to work on.
 
+## 9 December
+
+Up until now, I was designing a co-processor. I don't know if co-processor is
+the right term for it, but what I was designing had its own ISA, a full cycle,
+its own compiler-assembler pair, and it was programmable too. So I will call it
+programmable.
+
+Last night I discussed my progress with my mentors at Lagrange Point and we
+noticed that high-performance (to the levels we expected) can't be chased with
+our current approach. Reason being existing accelerators for DSP are capable of
+giving 100x the performance we achieved.
+
+I've been reading the following papers and am thinking of playing around with
+parameters other than plain performance, like configurations or power
+consumption:
+
+1. [NTT-SAA: Exploring NTT Acceleration with 2-D Systolic Array Architecture on
+   FPGAs][500] (co-authored by Ashwajit Singh, one of my mentors)
+2. [A Fully Pipelined FIFO Based Polynomial Multiplication Hardware
+   Architecture Based On Number Theoretic Transform][510]
+
+I concluded reading the paper and proposing my plans that mostly revolved
+implementing the FIFO architecture while making use of optimizations mentioned
+in the NTT-SAA paper. However, Ashwajit raised an important question of
+_"Why?"_ Even if we implement this in hardware, a most important question that
+remains to be answered is which niche of problems it solves? I must look into
+that.
+
+Apart from that, I made the mistake of jumping into implementation again. I
+keep jumping to implementation. Nevertheless, I faced some challeneges in
+implementation. Most notably, fitting memory on-chip instead of streaming. The
+chip won't have enough space for that, even for N = 64. So, I've been looking
+up how to find a way to solve this. This problem almost made me give up on this
+project.
+
 [100]: https://archive.is/OhCy8
 
 [200]: https://arxiv.org/abs/1905.08239v1
@@ -257,3 +293,6 @@ the paper itself will give me some problem to work on.
 
 [400]: https://github.com/EpsilonNought117/APAC
 [410]: https://par.nsf.gov/servlets/purl/10643295
+
+[500]: https://ieeexplore.ieee.org/document/11196564
+[510]: https://arxiv.org/abs/2501.11867v1
