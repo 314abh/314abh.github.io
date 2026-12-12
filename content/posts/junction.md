@@ -280,6 +280,42 @@ chip won't have enough space for that, even for N = 64. So, I've been looking
 up how to find a way to solve this. This problem almost made me give up on this
 project.
 
+## 10 December
+
+With the help of my mentors, we were able to converge onto a final design with
+the target to maximize on increasing NTT throughput per unit time per tile.
+
+Through our project, we wish to present a capable NTT unit with a high
+throughput (NTTs per unit time per tile) using a first-in-first-out (FIFO)
+based architecture and on-the-fly twiddle generation. We also show that for a
+tiny tape-out where pins cap us to 2.7 butterflies per clock, our unit hits
+that ceiling and given a less constrainted environment can achieve even higher
+throughput.
+
+- We present a method to implement FIFO architecture with one, unified
+	pipeline. We trim the FIFO multiplier of the [FIFO architecture paper][510]
+	to a single radix-2, delay-commutator pipeline.
+- We perform Fermat-prime arithmetic for q = 257. We observe 2^8 ≡ -1 (mod 257).
+Hence, modular reduction becomes simple arithmetic compared to Barrett chains
+used in the papers. This reduces area cost and shrinks each butterfly.
+- We learn from NTT-SAA's on-the-fly twiddle generation unit, and adapt the same
+  from systolic cells to pipeline stages of FIFO architecture. This removes
+  ROM requirements, saving area.
+- We build latch based commutator buffers. Using latches instead of flip flops
+	saves us area due to their smaller size. N words implemented as latch based
+	ring buffers with pointers, no shift registers.
+- We provide a cycle-accurate simulator for software and FPGAs to measure
+	performance for the case where we support preloaded operands on an on-chip
+	memory. We then illustrate the performance increments against the streamed
+	implementation done for the tiny tapeout. This helps us to measure
+	performance in case we had on-chip memory available.
+
+## 11 December
+
+Mostly literature read. Attempt to trim down the FIFO architecture to something
+that fits at the level of a tape-out. Work on the simulator and model started,
+including testing with `cocotb`.
+
 [100]: https://archive.is/OhCy8
 
 [200]: https://arxiv.org/abs/1905.08239v1
