@@ -283,7 +283,7 @@ project.
 ## 10 December
 
 With the help of my mentors, we were able to converge onto a final design with
-the target to maximize on increasing NTT throughput per unit time per tile.
+the target to maximize NTT throughput per unit time per tile.
 
 Through our project, we wish to present a capable NTT unit with a high
 throughput (NTTs per unit time per tile) using a first-in-first-out (FIFO)
