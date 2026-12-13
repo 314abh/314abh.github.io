@@ -316,6 +316,14 @@ Mostly literature read. Attempt to trim down the FIFO architecture to something
 that fits at the level of a tape-out. Work on the simulator and model started,
 including testing with `cocotb`.
 
+## 12-13 December
+
+I'm sorry for not updating this yesterday. I was busy with design and [writings
+of testbenches][610]. Today, I pushed the `cocotb` test files and boilerplate
+from simulation. I have only pushed the [modulo arithmetic unit][600] of the
+RTL. I am going to push more before I sleep, making sure RTL is complete. Then
+some tests, more simulations ... then we can go to layout (hopefully).
+
 [100]: https://archive.is/OhCy8
 
 [200]: https://arxiv.org/abs/1905.08239v1
@@ -332,3 +340,6 @@ including testing with `cocotb`.
 
 [500]: https://ieeexplore.ieee.org/document/11196564
 [510]: https://arxiv.org/abs/2501.11867v1
+
+[600]: https://exploit.golf/abh/noty/commit/aad46008d39c2107ff9ba5e121a96ef3b93b688c
+[610]: https://exploit.golf/abh/noty/commit/e463c7a136ad0d8b1541a2ecf55c8e7426f052f7
