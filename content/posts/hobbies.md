@@ -1,8 +1,8 @@
 +++
 date = '2026-12-25T20:01:16+05:30'
-draft = true
+draft = false
 title = 'Physics'
-description = 'Studying what you like is as important as enjoying tea.'
+description = 'Studying what you like is as important as enjoying tea. And enjoying tea is essential.'
 +++
 
 *8:40pm.* Merry Christmas. For some reason, it is only sadness that I feel
