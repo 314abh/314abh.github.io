@@ -5,7 +5,7 @@ title = 'Physics'
 description = 'Studying what you like is as important as enjoying tea.'
 +++
 
-*8:40pm* Merry Christmas. For some reason, it is only sadness that I feel
+*8:40pm.* Merry Christmas. For some reason, it is only sadness that I feel
 today. For months, I could not figure out why my best work was only produced
 during the time right before college started. I assumed it’s because I don’t
 get enough time to work on projects I like. However, I had only scratched the
@@ -89,5 +89,5 @@ Kids, please focus on learning why a neutron is stable in a nucleus but decays
 so quick otherwise, rather than learning ten new features on AutoCAD. It will
 keep you happier and healthy.
 
-This Christmas, cheers to enjoying physics!
+**This Christmas, cheers to enjoying physics!**
 
